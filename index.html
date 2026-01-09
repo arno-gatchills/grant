@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sasha 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;height:100vh;font-family:'Poppins',Arial,sans-serif;
+ overflow:hidden;display:flex;justify-content:center;align-items:center;color:white;
+ background:
+  radial-gradient(circle at 30% 20%, #ff6fae55, transparent 40%),
+  radial-gradient(circle at 70% 80%, #ff2f7c55, transparent 45%),
+  linear-gradient(120deg,#000,#14000c,#000);
+ animation: swirl 14s infinite alternate ease-in-out;
+}
+@keyframes swirl{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.flowers svg{position:absolute;width:38px;opacity:.7;animation: float 12s linear infinite;}
+@keyframes float{from{transform:translateY(110vh) rotate(0deg)}to{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+.container{text-align:center;padding:30px;backdrop-filter:blur(6px);animation:fadeIn 1.2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:scale(.9)}to{opacity:1}}
+h1{font-size:32px;margin-bottom:25px}
+button{padding:14px 26px;margin:10px;border:none;border-radius:14px;font-size:18px;font-weight:600;cursor:pointer;transition:.3s;position:relative;}
+.yes{background:#ff7eb9;color:#3a001a}
+.no{background:#ff2f5e;color:white}
+button:hover{transform:scale(1.12)}
+.message{display:none;margin-top:18px;font-size:26px;color:#ffb7d9;}
+.shatter{animation:shatter .7s forwards}
+@keyframes shatter{to{transform:scale(.7) rotate(-15deg);opacity:0}}
+.overlay{position:fixed;inset:0;background:#000c;display:none;justify-content:center;align-items:center;font-size:30px;color:#ff4267;z-index:5;text-align:center;padding:20px;}
+</style>
+</head>
+<body>
+<div class="flowers" id="flowers"></div>
+<div class="container" id="page">
+ <h1>Sasha… will you be my girlfriend? 💖</h1>
+ <button class="yes" onclick="yesAnswer()">HECK YES!!</button>
+ <button class="no" id="noBtn">naah</button>
+ <div class="message" id="yesMsg">Now that's my baby!!! 😘</div>
+</div>
+<div class="overlay" id="noMsg">TF YOU TRYNNA DO 💀</div>
+<script>
+const peony=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#ff7eb9"/><circle cx="40" cy="40" r="20" fill="#ffb7d9"/></svg>`;
+const magnolia=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="28" fill="#fff"/><circle cx="55" cy="45" r="18" fill="#f2f2f2"/></svg>`;
+setInterval(()=>{
+ const d=document.createElement("div");
+ d.innerHTML=Math.random()>.5?peony:magnolia;
+ d.firstChild.style.left=Math.random()*100+"%";
+ d.firstChild.style.animationDuration=8+Math.random()*6+"s";
+ document.getElementById("flowers").appendChild(d.firstChild);
+ setTimeout(()=>d.remove(),14000);
+},700);
+function yesAnswer(){
+ document.getElementById("yesMsg").style.display="block";
+ setTimeout(()=>location.href="page2.html",1500);
+}
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+ noBtn.style.left=(Math.random()*120-60)+"px";
+ noBtn.style.top=(Math.random()*120-60)+"px";
+});
+noBtn.addEventListener("click",()=>{
+ document.getElementById("page").classList.add("shatter");
+ setTimeout(()=>document.getElementById("noMsg").style.display="flex",600);
+});
+</script>
+</body>
+</html>
